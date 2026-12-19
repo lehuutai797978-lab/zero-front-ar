@@ -1,0 +1,307 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>ZERO FRONT AR · 1v1</title><script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script><style>*{box-sizing:border-box}body{margin:0;background:#08141e;color:white;font:16px system-ui}video{position:fixed;inset:0;width:100%;height:100%;object-fit:contain;background:#000}section,header,footer{position:relative;background:#08141eea;padding:16px}section{max-width:500px;margin:auto}header{position:fixed;top:0;width:100%}footer{position:fixed;bottom:0;width:100%;text-align:center;padding-bottom:max(16px,env(safe-area-inset-bottom))}button,input{font:inherit;padding:13px;border:1px solid #4be4d3;border-radius:9px;background:#173444;color:white;margin:4px}button{cursor:pointer}h1{color:#65fce5}#aim{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);width:76px;height:76px;border:2px solid #69ffe0;border-radius:50%;display:grid;place-items:center;font-size:32px;pointer-events:none}#fire{background:#b92d42;font-weight:bold;min-width:130px}#flash{position:fixed;inset:0;pointer-events:none;box-shadow:inset 0 0 100px red;opacity:0}#qr{background:white;padding:12px;width:max-content;margin:12px auto}#badge{position:fixed;inset:0;background:white;color:black;text-align:center;padding:30px;z-index:9} [hidden]{display:none!important}#status{color:#7dffe4} select{background:#173444;color:white;border:1px solid #4be4d3;border-radius:8px;padding:8px;max-width:95%}#beam{position:fixed;left:50%;top:50%;width:3px;height:35vh;background:#8dfff4;box-shadow:0 0 12px #4bffef;transform-origin:top;transform:rotate(-30deg);opacity:0;pointer-events:none}#aim.firing{border-color:white;box-shadow:0 0 24px #5affdf}button{touch-action:manipulation}@media(orientation:landscape){header{padding:5px 12px;font-size:13px}footer{width:auto;right:0;padding:6px 12px}#fire{min-height:54px}#scores{font-size:12px}}video#cam{z-index:0;pointer-events:none;object-fit:cover}#game{position:fixed;inset:0;z-index:2;pointer-events:none}#game header,#game footer{z-index:3;pointer-events:auto}#lobby{z-index:4}#aim{z-index:1}#flash,#beam{z-index:2}#game footer{max-width:100%;bottom:0} video#cam{position:fixed;inset:auto;left:0;top:0;width:1px;height:1px;opacity:0.01;pointer-events:none}#cameraView{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;background:#000;z-index:0;pointer-events:none} #cameraStatus,#msg{font-size:13px;min-height:1.25em}#cameraStatus{color:#a9ebdf}#game footer{padding-bottom:max(10px,env(safe-area-inset-bottom));}#cam{z-index:-1!important}#result{position:fixed;inset:0;z-index:6;display:grid;place-items:center;background:#030b12da;padding:16px;pointer-events:auto}#resultCard{width:min(100%,360px);padding:22px;text-align:center;border:1px solid #4be4d3;border-radius:16px;background:#102838;box-shadow:0 12px 40px #0009}#resultCard h2{margin:0}#resultPoints{font-weight:bold;color:#8affeb}#resultWait{font-size:14px}#matchSettings{background:#102838;padding:10px;border-radius:12px}#matchSettings small{display:block;color:#9cebdc;margin-top:8px}#seats{margin:4px 0}button:disabled{opacity:.5}@media(max-width:400px){#game footer button{font-size:13px;padding:9px;margin:3px}#fire{min-width:104px}}#shopPanel{margin:8px 0 6px}#shopPanel summary{cursor:pointer;font-weight:700;color:#a8fff2;padding:8px 0}#equipped{font-size:13px;margin:4px 0 8px}#shopCards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.shopCard{min-width:0;margin:0;min-height:72px;text-align:left;padding:7px;display:grid;gap:3px}.shopCard span{font-size:11px;line-height:1.2}.shopCard strong{font-size:16px}.shopCard[aria-pressed=true]{background:#14594f;outline:2px solid #9effea;outline-offset:-2px}.shopCard:focus-visible{outline:2px solid #fff}#start{margin-top:12px}#teamsPreview{display:grid;grid-template-columns:1fr 1fr;gap:8px}#teamsPreview div{background:#142e40;padding:10px;border-radius:10px;overflow-wrap:anywhere}#teamsPreview p{margin:5px 0 0;font-size:13px}#teamsPreview div:first-child strong{color:#ffabaf}#teamsPreview div:last-child strong{color:#9cd7ff}#inviteUrl{width:100%;min-width:0}#inviteNote{font-size:13px;margin:4px 0}#lobby{padding-top:max(14px,env(safe-area-inset-top));padding-bottom:max(14px,env(safe-area-inset-bottom))}#game header{padding-top:max(8px,env(safe-area-inset-top))}#resultCard{max-height:88vh;overflow:auto}@media(min-width:700px){#lobby{max-width:680px}#shopCards{grid-template-columns:repeat(4,minmax(0,1fr))}#game header{padding-inline:max(20px,env(safe-area-inset-left))}#game footer{right:0;width:100%}}@media(max-height:480px) and (orientation:landscape){#game footer button{padding:8px}#resultCard{padding:12px}#resultCard p{margin:5px 0}}#game footer{position:fixed;inset:0;background:none!important;padding:0!important;pointer-events:none!important;max-width:none;width:100%;text-align:left}#game footer button,#game footer summary,#matchMenu[open]>div{pointer-events:auto}#game footer button{margin:0;touch-action:manipulation}#game footer #fire{position:absolute;right:max(18px,env(safe-area-inset-right));bottom:max(35px,calc(env(safe-area-inset-bottom) + 23px));display:grid;place-content:center;justify-items:center;gap:1px;width:clamp(76px,16vw,108px);height:clamp(76px,16vw,108px);min-width:0;border-radius:50%;padding:0;background:#a92e49e8;color:white;border:2px solid #ffc4cd;box-shadow:0 4px 12px #0008;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}#fire:active{background:#ea4b68!important;transform:scale(.94)}#fire span{font-size:12px}#quickActions{position:absolute;right:max(22px,calc(env(safe-area-inset-right) + 14px));bottom:max(127px,calc(env(safe-area-inset-bottom) + 125px));display:flex;gap:6px}#quickActions button{font-size:12px;padding:7px;min-height:40px;background:#173444e8}#matchMenu{position:absolute;left:max(10px,env(safe-area-inset-left));bottom:max(12px,env(safe-area-inset-bottom))}#matchMenu summary{cursor:pointer;list-style:none;width:43px;height:43px;text-align:center;line-height:40px;border:1px solid #4be4d3;border-radius:50%;background:#173444;user-select:none}#matchMenu summary::-webkit-details-marker{display:none}#matchMenu[open]>div{position:absolute;bottom:48px;left:0;min-width:129px;display:grid;gap:5px;background:#102838;padding:6px;border-radius:9px}#fightStatus{position:absolute;pointer-events:none;left:max(66px,calc(env(safe-area-inset-left) + 57px));bottom:max(10px,env(safe-area-inset-bottom));max-width:min(51vw,390px);color:white;text-shadow:0 1px 3px #000,0 0 5px #000}#fightStatus #cameraStatus:empty,#fightStatus #msg:empty{display:none}#cam{z-index:0!important}#game header{pointer-events:none}#game header select{pointer-events:auto}@media(max-height:480px) and (orientation:landscape){#game footer #fire{bottom:max(16px,env(safe-area-inset-bottom));width:72px;height:72px}#quickActions{bottom:max(96px,calc(env(safe-area-inset-bottom) + 82px))}}@media(min-width:700px) and (min-height:500px){#game footer #fire{right:max(30px,env(safe-area-inset-right))}#quickActions{right:max(34px,env(safe-area-inset-right));bottom:max(155px,calc(env(safe-area-inset-bottom) + 142px))}}#hitMarker{position:fixed;z-index:2;left:50%;top:50%;transform:translate(-50%,-50%) scale(.65);pointer-events:none;opacity:0;color:#ffdc77;text-shadow:0 0 9px #9b3900;font-size:41px;line-height:1}#hitMarker.confirmed{opacity:1;transform:translate(-50%,-50%) scale(1.25);transition:transform .13s ease-out}#game footer #fire.pressed{transform:scale(.92);background:#ed4f70!important}#aim.firing{transform:translate(-50%,-50%) scale(1.09)}@media(prefers-reduced-motion:reduce){#hitMarker.confirmed{transition:none}#game footer #fire.pressed{transform:none}}#scopeView{position:fixed;left:50%;top:50%;width:min(74vw,64vh,520px);height:min(74vw,64vh,520px);transform:translate(-50%,-50%);border-radius:50%;border:2px solid #a9fff1aa;box-shadow:0 0 0 150vmax #02070b91,inset 0 0 16px #000b;pointer-events:none;z-index:0}#scopePower{position:absolute;top:9%;left:50%;transform:translateX(-50%);padding:4px 7px;border-radius:6px;background:#092331;color:#98ffe7;font-weight:700;font-size:13px}#cameraView{transform-origin:center center}#game footer #scopeMenu{position:absolute;left:max(10px,env(safe-area-inset-left));bottom:max(65px,calc(env(safe-area-inset-bottom) + 52px))}#scopeMenu summary{cursor:pointer;list-style:none;width:46px;height:46px;text-align:center;line-height:43px;border:1px solid #4be4d3;border-radius:50%;background:#173444;font-weight:700;user-select:none}#scopeMenu summary::-webkit-details-marker{display:none}#game footer #scopeMenu[open]>div{pointer-events:auto;position:absolute;bottom:50px;left:0;display:flex;gap:4px;background:#102838;padding:5px;border-radius:8px}#scopeMenu button{padding:7px 9px;min-height:38px}#scopeMenu button[aria-pressed=true]{background:#157468}#cameraView{overflow:hidden;background:radial-gradient(ellipse at 50% 45%,#26506b 0%,#111f35 34%,#070d24 76%);transform-origin:50% 50%}.arenaFloor{position:absolute;top:50%;bottom:-100%;left:-75%;right:-75%;background-image:linear-gradient(#79ceff25 1px,transparent 1px),linear-gradient(90deg,#79ceff25 1px,transparent 1px);background-size:50px 36px;transform-origin:center top;transform:perspective(280px) rotateX(57deg);border-top:1px solid #8ab6df6b}.arenaBeacon{position:absolute;left:calc(50% - 9px);top:calc(50% - 10px);width:18px;height:18px;box-sizing:border-box;border:1px solid #75edf8;border-radius:50%;box-shadow:0 0 14px #79f4ff88,inset 0 0 8px #50b5df99;opacity:.53}#game footer #adsToggle{position:absolute;right:max(clamp(100px,22vw,158px),calc(env(safe-area-inset-right) + 97px));bottom:max(49px,calc(env(safe-area-inset-bottom) + 38px));width:58px;height:58px;border-radius:50%;padding:0;background:#194354ee;font-size:12px;font-weight:bold;touch-action:manipulation}#game footer #adsToggle[aria-pressed=true]{background:#14796c;outline:2px solid #a2ffeb;outline-offset:-3px}#enemyMeter{display:grid;gap:3px;width:min(40vw,240px);font-size:12px;color:#ffd2d2}#enemyHpBar{width:100%;height:7px;accent-color:#ff657c}#enemyHpBar::-webkit-progress-bar{background:#2e243a;border-radius:6px}#enemyHpBar::-webkit-progress-value{background:#f15f76;border-radius:6px}#hitValue{position:absolute;white-space:nowrap;top:90%;left:70%;font-size:16px;font-weight:bold;color:#fff3ca;text-shadow:0 2px 6px #000}#hitMarker.confirmed #hitValue{transform:translateY(-4px);transition:transform .15s ease-out}@media(max-height:480px) and (orientation:landscape){#game footer #adsToggle{bottom:max(23px,calc(env(safe-area-inset-bottom) + 8px));right:max(102px,calc(env(safe-area-inset-right) + 89px));width:52px;height:52px}}#liveView{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;z-index:1;pointer-events:none;transform-origin:center}#cam{position:fixed;left:0;top:0;inset:auto;width:1px;height:1px;opacity:.01;pointer-events:none;z-index:0}#game{z-index:2}#settingsPanel{width:190px}#settingsPanel button{min-height:44px}#scopeSettings{padding:5px;font-size:13px}#scopeSettings>div{display:grid;grid-template-columns:repeat(4,1fr);gap:3px;padding-top:5px}#scopeSettings button{padding:4px;color:white}#scopeSettings button[aria-pressed=true]{background:#157468}#game footer #fire{width:78px;height:78px;right:max(16px,env(safe-area-inset-right));bottom:max(24px,calc(env(safe-area-inset-bottom) + 14px))}#game footer #adsToggle{width:56px;height:56px;right:max(103px,calc(env(safe-area-inset-right) + 88px));bottom:max(30px,calc(env(safe-area-inset-bottom) + 20px))}#quickActions{right:max(18px,env(safe-area-inset-right));bottom:max(107px,calc(env(safe-area-inset-bottom) + 100px))}#quickActions button{min-height:44px;min-width:46px}#game header #scores{display:none}#game header #target{display:none}#game header{background:#0d1b2be8;padding-bottom:8px}#game header #opponent{margin:5px 0 0}#drill{position:fixed;inset:0;background:radial-gradient(ellipse at 50% 40%,#234661,#0a1029 65%);z-index:8}#drillStage{position:absolute;inset:17% 0 15%;touch-action:none;background:linear-gradient(#8df9fb18 1px,transparent 1px),linear-gradient(90deg,#8df9fb18 1px,transparent 1px);background-size:32px 32px}#drillTarget,#drillAim{position:absolute;border-radius:50%;transform:translate(-50%,-50%);pointer-events:none}#drillTarget{width:46px;height:46px;background:#ee766a77;border:3px solid #ffb894;box-shadow:0 0 18px #ff836a99}#drillTarget.pop{background:#ffea86;border-color:#fff6ca}#drillAim{width:32px;height:32px;border:2px solid #93ffea;box-shadow:0 0 8px #70ffdf}#drillAim:after{content:'+';position:absolute;inset:0;display:grid;place-items:center;color:#dff}#drillHud{position:absolute;top:max(10px,env(safe-area-inset-top));left:12px;display:grid;gap:2px}#drill button{position:absolute;bottom:max(12px,env(safe-area-inset-bottom));min-height:48px}#drillExit{left:12px}#drillFire,#drillAgain{right:12px}#drillFire{border-radius:50%;width:74px;height:74px;background:#ae3850}#drillAgain{background:#15584f}#drillFire:disabled{display:none}body{background:#060d19;color:#f1fbff}#lobby{max-width:560px;width:min(100%,560px);margin:auto;padding-inline:clamp(12px,4vw,25px);background:transparent}#lobbyHero{padding:20px 16px 16px;border:1px solid #42899766;border-radius:19px;background:linear-gradient(130deg,#12424b,#121f37 62%,#18192d);box-shadow:0 10px 34px #0007}#lobbyHero .eyebrow{font-size:10px;letter-spacing:.18em;color:#a5cbc9;font-weight:750}#lobbyHero h1{font-size:clamp(27px,7.8vw,43px);line-height:1.03;letter-spacing:.015em;margin:8px 0;color:#f5ffff}#lobbyHero h1 span{color:#7cffe7}#lobbyHero p{margin:6px 0 0;font-size:11px;font-weight:750;letter-spacing:.12em;color:#8bffeb}#lobby>p{color:#b4c9de;font-size:13px;line-height:1.4}#roomForm{display:grid;gap:7px;padding:12px;border:1px solid #384b62;border-radius:14px;background:#101d32}#roomForm label{display:block;color:#c9dce9;font-size:12px;margin-bottom:3px}#roomForm input,#roomForm button{margin:0;width:100%;min-height:46px}#roomForm input{background:#0c1628}#roomEntry{display:grid;grid-template-columns:minmax(0,1fr) minmax(95px,38%);gap:8px;align-items:end}#lobbyActions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:3px}#create{background:#77ffe2;color:#0c302b;font-weight:800}#practice{background:#1c2e4a;color:#e7f1ff;font-weight:750}#status{border-left:3px solid #5be8ce;background:#123437;padding:8px 10px;color:#d3fff6!important;border-radius:4px}#game header{display:grid;grid-template-columns:1fr auto;gap:4px 8px;align-items:center;padding-inline:clamp(10px,3vw,22px);border-bottom:1px solid #64949850}#game header #hud{font-size:clamp(12px,3.3vw,16px);grid-column:1/-1}#enemyMeter{min-width:0;width:100%;max-width:230px}#enemyHpText{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#game header #opponent{font-size:12px;max-width:37vw;padding:6px;min-height:35px}#game footer #fire{background:radial-gradient(circle at 38% 23%,#d75e72,#ab3454 63%,#832847)!important;box-shadow:inset 0 0 0 4px #42192c55,0 5px 16px #0008}#game footer #fire.pressed{background:#f35675!important}#game footer #adsToggle{border:2px solid #72c7c4;background:radial-gradient(circle at 30% 20%,#305c69,#17394d 75%);box-shadow:0 4px 12px #0008}#game footer #adsToggle[aria-pressed=true]{background:#197267}#drillHud{padding:7px 12px;background:#142c42da;border-radius:10px}#drillTarget{background:radial-gradient(circle,#fff4cb 0 14%,#ff8d72 16% 30%,#452c4a 32% 50%,#f9896c 52% 65%,#2f273f 67%)}#drillTarget.pop{background:#ffe398}@media(max-width:355px){#game header #opponent{max-width:33vw}#roomForm input,#roomForm button{padding-inline:7px}}#aimSurface{position:absolute;inset:0;touch-action:none;pointer-events:auto;z-index:2;outline:none}#aimSurface:focus-visible{outline:2px solid #a9f9e2;outline-offset:-4px}#arenaTarget,#arenaCrosshair{position:absolute;transform:translate(-50%,-50%);pointer-events:none;border-radius:50%}#arenaTarget{width:13.8%;height:11.4%;border:2px solid #ffc792;box-shadow:0 0 17px #fa8157bb,inset 0 0 13px #ed7853b0;background:radial-gradient(ellipse,#fff4c8 0 10%,#e689633d 11% 48%,#ffad775c 50% 70%,#e66b5144 71%)}#arenaCrosshair{width:40px;height:40px;display:grid;place-items:center;border:2px solid #92ffec;box-shadow:0 0 7px #061311;left:50%;top:55%}#arenaCrosshair:after{content:'+';color:#ecfff8;text-shadow:0 0 5px #000;font-size:24px}#arenaCrosshair.firing{border-color:#fff;box-shadow:0 0 16px #7ffdec}#game #hitMarker{z-index:4}#game #scopeView{z-index:1}#game #result{z-index:6}#seriesBoard{grid-column:1/-1;padding:3px 7px;border:1px solid #356778;border-radius:7px;background:#102b3d;color:#a3ffeb;font-size:12px;font-weight:750;line-height:1.1;letter-spacing:.045em;text-align:center}#seriesResult{color:#83ffe5;font-weight:800;font-size:19px;margin:8px 0}#game header{gap:3px 7px}@media(max-height:450px) and (orientation:landscape){#seriesBoard{font-size:10px;padding:2px 4px}#game header{padding-bottom:4px}}</style><video id="cam" playsinline webkit-playsinline muted disablepictureinpicture hidden></video><canvas id="liveView" hidden aria-hidden="true"></canvas><div id="cameraView" aria-hidden="true" hidden><div class="arenaFloor"></div><div class="arenaBeacon"></div></div><section id="lobby"><div id="lobbyHero"><span class="eyebrow">ZERO FRONT // ĐẤU TRƯỜNG</span><h1>ZERO FRONT <span>AR</span></h1><p>1v1 ĐẤU 3 VÁN · THẮNG 2 LÀ THẮNG TRẬN</p></div><p>Chơi tại khu vực an toàn, đứng hoặc đi chậm. Không chạy khi nhìn màn hình.</p><div id="roomForm"><label for="name">Tên người chơi</label><input id="name" maxlength="20" placeholder="Nhập tên" autocomplete="nickname"><div id="roomEntry"><div><label for="code">Mã phòng</label><input id="code" inputmode="numeric" maxlength="6" placeholder="6 số"></div><button id="join">Vào phòng</button></div><div id="lobbyActions"><button id="create">Tạo phòng</button><button id="practice">Luyện ngắm</button></div></div><button type="button" id="retryJoin" hidden>Thử lại kết nối</button><p id="status" role="status">Đấu với bạn hoặc luyện ngắm một mình. Camera tùy chọn.</p><p id="roster"></p><div id="matchSettings" hidden><p id="seats"></p><div id="teamsPreview"><div><strong>Đội đỏ</strong><p id="redNames"></p></div><div><strong>Đội xanh</strong><p id="blueNames"></p></div></div><button id="invite" type="button" hidden>Chia sẻ link phòng</button><input id="inviteUrl" readonly hidden aria-label="Link mời vào phòng"><p id="inviteNote" role="status"></p><details id="shopPanel" open><summary>Shop miễn phí · 8 mẫu</summary><p id="equipped" role="status"></p><div id="shopCards" role="group" aria-label="Chọn súng ảo miễn phí"><button type="button" id="equip-pulse" class="shopCard" aria-pressed="false"><strong>Pulse</strong><span>Cân bằng · dễ chơi</span><span>100 sát thương · 12 đạn</span><span>0,42 giây/phát</span></button><button type="button" id="equip-spark" class="shopCard" aria-pressed="false"><strong>Spark</strong><span>Bắn nhanh</span><span>75 sát thương · 20 đạn</span><span>0,25 giây/phát</span></button><button type="button" id="equip-nova" class="shopCard" aria-pressed="false"><strong>Nova</strong><span>Sát thương nặng</span><span>160 sát thương · 8 đạn</span><span>0,75 giây/phát</span></button><button type="button" id="equip-comet" class="shopCard" aria-pressed="false"><strong>Comet</strong><span>Bắn nhanh · băng lớn</span><span>90 sát thương · 26 đạn</span><span>0,34 giây/phát</span></button><button type="button" id="equip-echo" class="shopCard" aria-pressed="false"><strong>Echo</strong><span>Băng đạn lớn nhất</span><span>85 sát thương · 32 đạn</span><span>0,38 giây/phát</span></button><button type="button" id="equip-flare" class="shopCard" aria-pressed="false"><strong>Flare</strong><span>Nhịp vừa · đòn mạnh</span><span>135 sát thương · 10 đạn</span><span>0,57 giây/phát</span></button><button type="button" id="equip-orbit" class="shopCard" aria-pressed="false"><strong>Orbit</strong><span>Sát thương cao</span><span>195 sát thương · 6 đạn</span><span>0,95 giây/phát</span></button><button type="button" id="equip-longshot" class="shopCard" aria-pressed="false"><strong>Longshot</strong><span>Súng tỉa · mạnh nhất</span><span>280 sát thương · 4 đạn</span><span>1,45 giây/phát</span></button></div></details><small>Ai cũng có 1.000 HP và 2 lựu đạn ảo mỗi ván.</small></div><button id="marker" hidden>Mã nhận diện của tôi</button><button id="start" hidden>Bắt đầu trận</button><button id="enter" hidden>Vào trận</button><p>Chơi thử 1v1: đủ 2 người, game tự chia 2 đội. Kéo tâm vào bia ảo rồi bấm bắn. Bắn lệch vẫn tốn đạn. Camera chỉ là nền.</p></section><div id="game" hidden><header><div id="seriesBoard" aria-label="Tỷ số trận"></div><b id="hud"></b><div id="target">Chế độ kiểm tra sát thương</div><div id="scores"></div><div id="enemyMeter" hidden><span id="enemyHpText"></span><progress id="enemyHpBar" max="1000" value="1000" aria-label="Máu đối thủ"></progress></div><select id="opponent" hidden aria-label="Đối thủ"></select></header><div id="aimSurface" tabindex="0" aria-label="Kéo để ngắm bia ảo"><div id="arenaTarget" aria-hidden="true"></div><div id="arenaCrosshair" aria-hidden="true"></div></div><div id="scopeView" aria-hidden="true" hidden><span id="scopePower"></span></div><div id="aim" hidden></div><div id="hitMarker" aria-hidden="true">✦<small id="hitValue"></small></div><div id="flash"></div><div id="beam"></div><footer><div id="fightStatus"><div id="cameraStatus" role="status"></div><div id="msg" role="status"></div></div><details id="matchMenu"><summary aria-label="Menu trận">☰</summary><div id="settingsPanel"><button id="cameraRetry">Bật camera</button><button id="soundToggle" aria-pressed="true">Âm thanh: Bật</button><div id="scopeSettings"><span id="scopeLabel">x4</span><div><button id="scope1" aria-pressed="true">x1</button><button id="scope4" aria-pressed="false">x4</button><button id="scope8" aria-pressed="false">x8</button><button id="scope12" aria-pressed="false">x12</button></div></div><button id="leave">Thoát trận</button></div></details><div id="quickActions"><button id="reload" aria-label="Nạp đạn">Nạp</button><button id="grenade">Lựu đạn · 2</button></div><button id="adsToggle" aria-label="Bật ống ngắm" aria-pressed="false">NGẮM</button><button id="fire" aria-label="Bắn"><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 0v10m0 12v10M0 16h10m12 0h10" stroke="currentColor" stroke-width="2"/><circle cx="16" cy="16" r="2" fill="currentColor"/></svg><span>BẮN</span></button></footer><div id="result" role="region" aria-labelledby="resultTitle" hidden><div id="resultCard"><h2 id="resultTitle"></h2><p id="resultReason"></p><p id="seriesResult"></p><p id="resultPoints"></p><label id="rematchShopLabel" for="rematchShop">Đổi súng miễn phí: </label><select id="rematchShop"><option value="pulse">Pulse · 100 sát thương · 12 đạn</option><option value="spark">Spark · 75 sát thương · 20 đạn</option><option value="nova">Nova · 160 sát thương · 8 đạn</option><option value="comet">Comet · 90 sát thương · 26 đạn</option><option value="echo">Echo · 85 sát thương · 32 đạn</option><option value="flare">Flare · 135 sát thương · 10 đạn</option><option value="orbit">Orbit · 195 sát thương · 6 đạn</option><option value="longshot">Longshot · 280 sát thương · 4 đạn</option></select><br><button id="rematch" hidden>Đấu lại</button><button id="exitResult">Thoát phòng</button><p id="resultWait"></p></div></div></div><div id="drill" hidden><div id="drillStage"><div id="drillTarget"></div><div id="drillAim"></div></div><div id="drillHud"><b>Luyện ngắm · 30 giây</b><span id="drillScore"></span><small id="drillHint">Kéo tâm tới bia rồi bấm BẮN.</small></div><button id="drillExit">Thoát</button><button id="drillFire">BẮN</button><button id="drillAgain" hidden>Tập lại</button></div><div id="badge" hidden><h2>MÃ NGƯỜI CHƠI</h2><div id="qr"></div><p>In mã hoặc hiển thị trên thiết bị phụ.</p><button id="close">Đóng</button></div><canvas id="scan" hidden></canvas><script>
+const $=id=>document.getElementById(id);let peer,host=false,room='',me='',link,clients=new Map(),players={},running=false,ends=0,result=null,round=0,stream,lock=null,ammo=12,last=0,seen=0;const prefix='zero-front-1v1-series-';let cameraGeneration=0,cameraTimer=0,cameraPending=false,cameraBlocked=false;
+const ROUND_MS=60000;const newSeries=()=>({number:0,red:0,blue:0,finished:false,winner:null});let series=newSeries();const MAX_HP=1000,GRENADE_MAX=2,GRENADE_DAMAGE=90,GRENADE_COOLDOWN=5000;
+const WEAPONS={"pulse":{"name":"Pulse","role":"Cân bằng · dễ chơi","damage":100,"ammo":12,"ms":420},"spark":{"name":"Spark","role":"Bắn nhanh","damage":75,"ammo":20,"ms":250},"nova":{"name":"Nova","role":"Sát thương nặng","damage":160,"ammo":8,"ms":750},"comet":{"name":"Comet","role":"Bắn nhanh · băng lớn","damage":90,"ammo":26,"ms":340},"echo":{"name":"Echo","role":"Băng đạn lớn nhất","damage":85,"ammo":32,"ms":380},"flare":{"name":"Flare","role":"Nhịp vừa · đòn mạnh","damage":135,"ammo":10,"ms":570},"orbit":{"name":"Orbit","role":"Sát thương cao","damage":195,"ammo":6,"ms":950},"longshot":{"name":"Longshot","role":"Súng tỉa · mạnh nhất","damage":280,"ammo":4,"ms":1450}};
+const teamSize=1;function weaponOf(p){return WEAPONS[p?.weapon]||WEAPONS.pulse}
+function validWeapon(k){return typeof k==='string'&&Object.prototype.hasOwnProperty.call(WEAPONS,k)}
+function selectWeapon(id,key){if(host&&!running&&players[id]&&validWeapon(key)){players[id].weapon=key;broadcast()}}
+function equip(e){if(host)selectWeapon(me,e.target.value);else send(link,{type:'equip',key:e.target.value})}
+$('rematchShop').onchange=equip;
+for(const k of Object.keys(WEAPONS))$('equip-'+k).onclick=()=>equip({target:{value:k}});
+let previousShop='';
+function renderShop(p){
+ const signature=(p?.weapon||'none')+'|'+running;if(signature===previousShop)return;previousShop=signature;
+ if(p){$('rematchShop').value=p.weapon;$('equipped').textContent='Đang dùng: '+weaponOf(p).name+' · mọi mẫu giá 0';}
+ for(const k of Object.keys(WEAPONS)){
+  const card=$('equip-'+k);card.disabled=!p||running;card.setAttribute('aria-pressed',p?.weapon===k?'true':'false');
+ }
+}
+const invited=new URL(location.href).searchParams.get('room');
+if(invited&&/^\d{6}$/.test(invited)){$('code').value=invited;$('status').textContent='Được mời vào phòng '+invited+' · Nhập tên rồi bấm Vào phòng.'}
+$('invite').onclick=async()=>{
+ if(!host||!players[me]||!room)return;
+ const u=new URL(location.href);u.search='';u.hash='';u.searchParams.set('room',room);const url=u.toString();
+ try{
+  if(navigator.share){await navigator.share({title:'ZERO FRONT AR 1v1',url});return}
+  if(navigator.clipboard){await navigator.clipboard.writeText(url);$('inviteNote').textContent='Đã sao chép link phòng.';return}
+ }catch(e){if(e.name==='AbortError')return}
+ const f=$('inviteUrl');f.hidden=false;f.value=url;f.focus();f.select();$('inviteNote').textContent='Sao chép link này gửi cho bạn của bạn.';
+};
+function status(s){$('status').textContent=s}function send(c,m){if(c&&c.open)c.send(m)}function broadcast(){let m={type:'state',players,running,ends,result,round,teamSize,hostTime:Date.now(),series};for(const c of clients.values())send(c,m);render()}function render(){let p=players[me];$('roster').textContent=Object.values(players).map(x=>x.name+' · '+x.team).join(' | ');$('marker').hidden=true;$('matchSettings').hidden=!p;$('invite').hidden=!host||!p||running;$('seats').textContent=Object.keys(players).length+'/2 người · 1v1 · 1.000 HP/người';const rv=Object.values(players);$('redNames').textContent=rv.filter(x=>x.team==='ĐỎ').map(x=>x.name).join(' · ')||'Đang chờ';$('blueNames').textContent=rv.filter(x=>x.team==='XANH').map(x=>x.name).join(' · ')||'Đang chờ';renderShop(p);$('start').hidden=!host||running;$('start').disabled=!canStart();$('enter').hidden=!running||!p;$('hud').textContent=p?`${p.team} | HP ${p.hp}/${MAX_HP} | ${weaponOf(p).name} ${p.ammo}/${weaponOf(p).ammo} | ${Math.max(0,Math.ceil((ends-Date.now())/1000))}s`:'';$('scores').textContent=Object.values(players).map(x=>`${x.name}: ${x.score}`).join(' | ');$('grenade').textContent='Lựu đạn · '+(p?.grenades??0);$('grenade').disabled=!running||!p||!p.hp||!p.grenades||(p.lastGrenade>0&&Date.now()-p.lastGrenade<GRENADE_COOLDOWN);$('fire').disabled=!running||!p?.hp||!p?.ammo;$('reload').disabled=!running||!p?.hp||p.ammo>=weaponOf(p).ammo;$('seriesBoard').textContent='Ván '+Math.max(1,series.number)+'/3  ·  ĐỎ '+series.red+' : '+series.blue+' XANH';refreshOpponents();renderResult();if(!running&&!$('game').hidden)$('msg').textContent='Trận đã kết thúc'}function teams(){
+ const values=Object.values(players);
+ return ['ĐỎ','XANH'].map(team=>{const roster=values.filter(x=>x.team===team);return {team,count:roster.length,alive:roster.some(x=>x.hp>0),points:roster.reduce((sum,x)=>sum+x.score,0)}});
+}
+function canStart(){return Object.keys(players).length===2*teamSize}
+function renderResult(){
+ $('rematchShop').hidden=result?.reason==='lost';$('rematchShopLabel').hidden=result?.reason==='lost';const visible=!!result&&!running&&!$('game').hidden;
+ $('result').hidden=!visible;if(!visible)return;
+ const disconnected=result.reason==='lost'||result.reason==='left';
+ $('resultTitle').textContent=disconnected?(result.reason==='lost'?'Mất kết nối':'Đối thủ đã rời'):
+ (series.finished?(series.winner?'Đội '+series.winner+' thắng trận':'Trận hòa'):(result.winner?'Đội '+result.winner+' thắng ván '+series.number:'Ván '+series.number+' hòa'));
+ $('resultReason').textContent=({time:'Hết giờ',elimination:'Một đội đã hết máu',left:'Trận dừng vì đối thủ rời phòng',lost:'Đã mất kết nối với chủ phòng'})[result.reason]||'';
+ $('seriesResult').textContent='Tỷ số trận: '+series.red+' – '+series.blue;
+ $('resultPoints').textContent=result.points===null?'':`Điểm ván: Đỏ ${result.points[0]} · ${result.points[1]} Xanh`;
+ $('rematch').hidden=!host;$('rematch').disabled=!canStart();$('rematch').textContent=series.finished?'Đấu trận mới':'Ván '+(series.number+1);
+ $('resultWait').textContent=disconnected?'Bạn có thể thoát và vào lại phòng.':host?'':(series.finished?'Chờ chủ phòng mở trận mới.':'Chờ chủ phòng bắt đầu ván tiếp.');
+}
+function finishRound(reason){
+ if(!host||!running)return;
+ const [red,blue]=teams();
+ const winner=reason==='time'?(red.points===blue.points?null:red.points>blue.points?red.team:blue.team):
+ (red.alive===blue.alive?null:red.alive?red.team:blue.team);
+ if(reason==='left'){series.finished=true;series.winner=null;result={reason,winner:null,points:null};running=false;broadcast();return}
+ if(winner==='ĐỎ')series.red++;if(winner==='XANH')series.blue++;
+ series.finished=series.red>=2||series.blue>=2||series.number>=3;
+ series.winner=series.finished&&series.red!==series.blue?(series.red>series.blue?'ĐỎ':'XANH'):null;
+ result={reason,winner,points:[red.points,blue.points]};running=false;broadcast();
+}
+function startRound(){
+ if(!host||running||!canStart())return;
+ if(series.finished)series=newSeries();
+ series.number++;
+ Object.values(players).forEach((p,i)=>{p.team=i%2?'XANH':'ĐỎ';p.hp=MAX_HP;p.score=0;p.last=0;p.ammo=weaponOf(p).ammo;p.grenades=GRENADE_MAX;p.lastGrenade=0});
+ ammo=12;last=0;aimX=.5;aimY=.55;result=null;round++;$('msg').textContent='';running=true;ends=Date.now()+ROUND_MS;broadcast();if(!$('game').hidden)startArenaPaint();
+}
+function add(id,name){let a=Object.values(players);players[id]={name:String(name||'Player').slice(0,20),team:a.filter(x=>x.team==='ĐỎ').length<=a.filter(x=>x.team==='XANH').length?'ĐỎ':'XANH',hp:MAX_HP,score:0,last:0,weapon:'pulse',ammo:12,grenades:GRENADE_MAX,lastGrenade:0};}function active(p){return running&&Date.now()<ends&&p?.hp>0}
+function applyDamage(a,b,n){const dealt=Math.min(b.hp,n);b.hp-=dealt;a.score+=dealt;if(b.hp===0)a.score+=50;if(b===players[me])hitFlash();return dealt}
+function syncDamage(){if(teams().some(t=>!t.alive))finishRound('elimination');else broadcast()}
+const HIT_X=.069,HIT_Y=.057;
+let hostOffset=0,aimX=.5,aimY=.55,lastArenaAt=0,arenaFrame=0;
+function hostNow(){return Date.now()+(host?0:hostOffset)}
+function targetAt(at){
+ const t=Math.max(0,Math.min(ROUND_MS/1000,(at-(ends-ROUND_MS))/1000));
+ return [.5+.255*Math.sin(t*1.24),.46+.14*Math.sin(t*1.68+.5)];
+}
+function aimReport(id,dealt){
+ if(id===me){if(dealt)confirmedHit(dealt);else $('msg').textContent='TRƯỢT';}
+ else send(clients.get(id),{type:'hit',dealt});
+}
+function shot(id,target,x,y,seenAt,shotRound){
+ const a=players[id],b=players[target],now=Date.now(),w=weaponOf(a);
+ if(!active(a)||!a.ammo||!b?.hp||a.team===b.team||now-a.last<w.ms||shotRound!==round)return;
+ if(!Number.isFinite(x)||!Number.isFinite(y)||x<0||x>1||y<0||y>1||!Number.isFinite(seenAt))return;
+ a.last=now;a.ammo--;
+ const at=Math.max(now-600,Math.min(now+50,seenAt)),[tx,ty]=targetAt(at);
+ const hit=((x-tx)/HIT_X)**2+((y-ty)/HIT_Y)**2<=1;
+ if(!hit){aimReport(id,0);broadcast();return}
+ const dealt=applyDamage(a,b,w.damage);aimReport(id,dealt);syncDamage();
+}
+function paintAim(){
+ const c=$('arenaCrosshair');c.style.left=aimX*100+'%';c.style.top=aimY*100+'%';
+}
+function drawArena(){
+ arenaFrame=0;
+ if($('game').hidden||!running){$('arenaTarget').hidden=true;return}
+ lastArenaAt=hostNow();
+ const [x,y]=targetAt(lastArenaAt),t=$('arenaTarget');
+ t.style.left=x*100+'%';t.style.top=y*100+'%';t.hidden=false;
+ arenaFrame=requestAnimationFrame(drawArena);
+}
+function startArenaPaint(){if(!arenaFrame)drawArena();paintAim()}
+function aimPointer(e){
+ const r=$('aimSurface').getBoundingClientRect();if(!r.width||!r.height)return;
+ aimX=Math.min(1,Math.max(0,(e.clientX-r.left)/r.width));aimY=Math.min(1,Math.max(0,(e.clientY-r.top)/r.height));paintAim();
+}
+$('aimSurface').onpointerdown=e=>{$('aimSurface').setPointerCapture?.(e.pointerId);aimPointer(e)};
+$('aimSurface').onpointermove=e=>{if(e.buttons||$('aimSurface').hasPointerCapture?.(e.pointerId))aimPointer(e)};
+$('aimSurface').onkeydown=e=>{
+ const d={ArrowLeft:[-.025,0],ArrowRight:[.025,0],ArrowUp:[0,-.025],ArrowDown:[0,.025]}[e.key];
+ if(d){e.preventDefault();aimX=Math.max(0,Math.min(1,aimX+d[0]));aimY=Math.max(0,Math.min(1,aimY+d[1]));paintAim()}
+ else if(e.key===' '){e.preventDefault();fireShot()}
+};
+function grenade(id){
+ const a=players[id],now=Date.now();
+ if(!active(a)||!a.grenades||(a.lastGrenade>0&&now-a.lastGrenade<GRENADE_COOLDOWN))return;
+ const enemies=Object.values(players).filter(b=>b.team!==a.team&&b.hp>0);if(!enemies.length)return;
+ a.grenades--;a.lastGrenade=now;for(const b of enemies)applyDamage(a,b,GRENADE_DAMAGE);syncDamage();
+}
+function reload(id){const p=players[id];if(active(p)){p.ammo=weaponOf(p).ammo;broadcast()}}
+let roomTimer=0;
+function waitingDone(){clearTimeout(roomTimer);$('retryJoin').hidden=true}
+function joinProblem(message){clearTimeout(roomTimer);status(message);$('retryJoin').hidden=false}
+$('retryJoin').onclick=()=>{
+ const u=new URL(location.href);
+ if(!host&&/^\d{6}$/.test(room))u.searchParams.set('room',room);
+ location.href=u.toString();
+};
+function setup(isHost){if(peer)return;if(!window.Peer){status('Không tải được thư viện. Kiểm tra Internet rồi tải lại.');return}host=isHost;room=isHost?String(100000+Math.floor(Math.random()*900000)):$('code').value.trim();if(!/^\d{6}$/.test(room)){status('Nhập mã 6 số');return}peer=isHost?new Peer(prefix+room):new Peer();status('Đang kết nối…');
+roomTimer=setTimeout(()=>{if(!players[me])joinProblem(host?'Chưa tạo được phòng. Kiểm tra mạng rồi thử lại.':'Chưa nhận phản hồi từ chủ phòng. Kiểm tra cả hai cùng bản 1v1 và chủ phòng vẫn mở game.')},13000);
+peer.on('error',e=>{const reasons={'peer-unavailable':'Không tìm thấy phòng. Kiểm tra mã phòng và bản 1v1.','network':'Mạng bị ngắt khi kết nối.','disconnected':'Đã mất kết nối phòng.','webrtc':'Hai máy chưa mở được kết nối trực tiếp.'};
+if(players[me]){status(reasons[e.type]||'Lỗi kết nối: '+e.type);return}
+joinProblem(reasons[e.type]||'Lỗi kết nối: '+e.type)});peer.on('open',id=>{me=id;if(host){waitingDone();add(me,$('name').value);$('code').value=room;status('Đã tạo phòng: '+room+' — gửi mã này cho bạn');broadcast()}else{link=peer.connect(prefix+room,{reliable:true});link.on('open',()=>send(link,{type:'join',name:$('name').value}));link.on('data',m=>{if(m.type==='state'){waitingDone();if(Number.isFinite(m.hostTime))hostOffset=m.hostTime-Date.now();let old=players[me]?.hp;players=m.players;if(m.running&&round!==m.round){ammo=12;last=0;aimX=.5;aimY=.55;$('msg').textContent=''}round=m.round;running=m.running;ends=m.ends;result=m.result;if(m.series)series=m.series;status('Phòng '+room);render();if(running&&!$('game').hidden)startArenaPaint();if(old>players[me]?.hp)hitFlash()}else if(m.type==='hit'&&Number.isFinite(m.dealt)&&m.dealt>=0&&m.dealt<=MAX_HP)aimReport(me,m.dealt);else if(m.type==='error')joinProblem(m.message)});link.on('error',()=>{if(!players[me])joinProblem('Không kết nối được với chủ phòng. Bạn có thể thử lại.');});link.on('close',()=>{if(!players[me])joinProblem('Kết nối đóng trước khi vào phòng.');running=false;result={reason:'lost',winner:null,points:null};status('Mất kết nối chủ phòng');render()})}});peer.on('connection',c=>{if(!host){c.close();return}c.on('data',m=>{if(m.type==='join'){if(players[c.peer])return;if(running||Object.keys(players).length>=2){send(c,{type:'error',message:'Phòng 1v1 đã đủ 2 người hoặc đang đấu'});return}clients.set(c.peer,c);add(c.peer,m.name);broadcast()}if(clients.has(c.peer)){if(m.type==='shot')shot(c.peer,m.target,m.x,m.y,m.at,m.round);if(m.type==='grenade')grenade(c.peer);if(m.type==='reload')reload(c.peer);if(m.type==='equip')selectWeapon(c.peer,m.key)}});c.on('close',()=>{clients.delete(c.peer);delete players[c.peer];if(running&&teams().some(t=>!t.alive))finishRound('left');else broadcast()})})}function hitFlash(){$('flash').style.opacity=1;setTimeout(()=>$('flash').style.opacity=0,220)}$('create').onclick=()=>setup(true);$('join').onclick=()=>setup(false);$('start').onclick=startRound;$('rematch').onclick=startRound;$('enter').onclick=()=>{if(!running||!players[me])return; $('lobby').hidden=true;$('game').hidden=false;$('cameraView').hidden=false;$('cameraStatus').textContent='';$('msg').textContent='Kéo tâm vào bia rồi bắn';render();startArenaPaint()};
+function cameraOff(message='Camera đang tắt. Bạn vẫn chơi được.'){
+  ++cameraGeneration;cameraPending=false;clearTimeout(cameraTimer);camStop(stream);stream=null;
+  const v=$('cam');v.pause();v.srcObject=null;v.hidden=true;$('liveView').hidden=true;
+  $('cameraRetry').textContent='Bật camera';$('cameraRetry').disabled=cameraBlocked;$('cameraStatus').textContent=message;
+}
+function camStop(s){if(s)for(const t of s.getTracks())t.stop()}
+async function toggleCamera(){
+ if(cameraBlocked){$('cameraStatus').textContent='Đã tắt camera để giữ nút bắn.';return}if(stream||cameraPending){cameraOff();return}
+ const token=++cameraGeneration;cameraPending=true;
+ $('cameraRetry').textContent='Hủy mở camera';$('cameraStatus').textContent='Đang mở camera… Vẫn chơi được.';
+ try{
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)throw new Error('Unavailable');
+  let s;
+  try{s=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:480},height:{ideal:360}},audio:false})}
+  catch(e){if(e.name!=='OverconstrainedError'||token!==cameraGeneration)throw e;
+   s=await navigator.mediaDevices.getUserMedia({video:true,audio:false})}
+  if(token!==cameraGeneration){camStop(s);return}
+  cameraPending=false;stream=s;
+  const v=$('cam');v.playsInline=true;v.muted=true;v.defaultMuted=true;
+  v.setAttribute('playsinline','');v.setAttribute('webkit-playsinline','');v.setAttribute('muted','');
+  v.hidden=false;v.srcObject=s;
+  for(const track of s.getVideoTracks())track.addEventListener('ended',()=>{if(token===cameraGeneration)cameraOff('Camera đã ngắt. Trận vẫn tiếp tục.')});
+  $('cameraRetry').textContent='Tắt camera';
+  const playback=v.play();if(playback&&typeof playback.catch==='function')playback.catch(()=>{});
+  drawCamera(token,Date.now()+6500);
+ }catch(e){
+   if(token!==cameraGeneration)return;
+   cameraOff(e.name==='NotAllowedError'?'Chưa có quyền camera. Bạn vẫn chơi được.':'Không mở được camera. Bạn vẫn chơi được.');
+ }
+}
+function drawCamera(token,deadline){
+ if(token!==cameraGeneration)return;
+ const v=$('cam'),c=$('liveView');
+ if(v.readyState>=2&&v.videoWidth&&v.videoHeight){
+  const w=Math.min(480,v.videoWidth),h=Math.round(w*v.videoHeight/v.videoWidth);
+  if(c.width!==w||c.height!==h){c.width=w;c.height=h}
+  try{c.getContext('2d').drawImage(v,0,0,w,h);if(c.hidden){c.hidden=false;$('cameraStatus').textContent='';$('matchMenu').open=false}}
+  catch(e){cameraOff('Không hiện được hình. Trận vẫn tiếp tục.');return}
+ }else if(c.hidden&&Date.now()>=deadline){cameraOff('Camera không lên hình. Trận vẫn tiếp tục.');return}
+ cameraTimer=setTimeout(()=>drawCamera(token,deadline),66);
+}
+function refreshOpponents(){const self=players[me], enemies=Object.entries(players).filter(([id,p])=>id!==me&&p.team!==self?.team&&p.hp>0);const sel=$('opponent'), prev=sel.value;const signature=JSON.stringify(enemies.map(([id,p])=>[id,p.name,p.hp]));if(sel.dataset.signature!==signature){sel.replaceChildren(...enemies.map(([id,p])=>new Option(p.name+' · '+p.hp+' HP',id)));if(enemies.some(([id])=>id===prev))sel.value=prev;sel.dataset.signature=signature;}lock=sel.value||null;seen=Date.now();const enemy=players[sel.value];$('enemyMeter').hidden=!enemy;if(enemy){$('enemyHpText').textContent=enemy.name+' · '+enemy.hp+' HP';$('enemyHpBar').value=enemy.hp} $('target').textContent='Đấu 1v1'}let shotAudio,shotTimer,hitTimer,gameNoise,soundOn=true;
+$('soundToggle').onclick=()=>{
+ soundOn=!soundOn;$('soundToggle').textContent=soundOn?'Âm thanh: Bật':'Âm thanh: Tắt';
+ $('soundToggle').setAttribute('aria-pressed',soundOn?'true':'false');
+};
+function effectTone(kind,key){
+ if(!soundOn)return;
+ try{
+  const C=window.AudioContext||window.webkitAudioContext;if(!C)return;
+  shotAudio=shotAudio||new C();const a=shotAudio;
+  if(a.state==='suspended')a.resume().catch(()=>{});
+  function osc(type,from,to,volume,seconds,delay=0){
+   const t=a.currentTime+delay,o=a.createOscillator(),g=a.createGain();
+   o.type=type;o.frequency.setValueAtTime(from,t);o.frequency.exponentialRampToValueAtTime(to,t+seconds);
+   g.gain.setValueAtTime(volume,t);g.gain.exponentialRampToValueAtTime(.001,t+seconds);
+   o.connect(g);g.connect(a.destination);o.start(t);o.stop(t+seconds+.01);
+  }
+  function noise(f,volume,seconds,delay=0,q=.8){
+   if(!gameNoise){gameNoise=a.createBuffer(1,Math.ceil(a.sampleRate*.23),a.sampleRate);const raw=gameNoise.getChannelData(0);for(let i=0;i<raw.length;i++)raw[i]=Math.random()*2-1;}
+   const t=a.currentTime+delay,n=a.createBufferSource(),b=a.createBiquadFilter(),g=a.createGain();
+   n.buffer=gameNoise;b.type='bandpass';b.frequency.value=f;b.Q.value=q;
+   g.gain.setValueAtTime(volume,t);g.gain.exponentialRampToValueAtTime(.001,t+seconds);
+   n.connect(b);b.connect(g);g.connect(a.destination);n.start(t);n.stop(t+seconds+.008);
+  }
+  if(kind==='hit'){osc('sine',930,720,.08,.065);osc('sine',1220,1000,.052,.09,.045);return}
+  if(kind==='reload'){noise(2850,.09,.027);osc('triangle',580,330,.044,.045,.012);noise(1920,.06,.04,.096);osc('triangle',710,405,.035,.052,.11);return}
+  if(kind==='grenade'){osc('sine',230,57,.12,.19);noise(870,.15,.18);noise(510,.04,.10,.117);return}
+  const heavy=['nova','flare','orbit'].includes(key),scope=key==='longshot';
+  noise(scope?3020:heavy?2510:3280,scope ? .21:heavy ? .18:.14,.035,0,1);
+  noise(scope?1030:heavy?1210:1580,scope ? .11:heavy ? .09:.062,scope ? .13:.085,0,.65);
+  osc('triangle',scope?159:heavy?202:273,scope?43:heavy?58:87,scope ? .122:heavy ? .097:.069,scope ? .15:heavy ? .11:.078);
+  noise(1440,scope ? .036:.024,.067,scope ? .076:.055);
+  noise(820,scope ? .024:.012,.09,.126);
+
+ }catch(e){}
+}
+function confirmedHit(dealt){
+ $('msg').textContent='TRÚNG · −'+dealt+' HP';
+ $('hitValue').textContent='−'+dealt;$('hitMarker').classList.add('confirmed');clearTimeout(hitTimer);
+ hitTimer=setTimeout(()=>$('hitMarker').classList.remove('confirmed'),170);effectTone('hit');
+}
+let preferredScope=4,scopeActive=false;
+function paintScope(){
+ const n=scopeActive?preferredScope:1;
+ $('cameraView').style.transform=$('liveView').style.transform=n===1?'none':'scale('+n+')';
+ $('scopeView').hidden=n===1;$('scopePower').textContent='x'+n;
+ $('scopeLabel').textContent='Mức ngắm: x'+preferredScope;
+ $('scopeLabel').setAttribute('aria-label','Chọn mức zoom, x'+preferredScope);
+ $('adsToggle').setAttribute('aria-pressed',scopeActive?'true':'false');
+ $('adsToggle').textContent=scopeActive?'x'+preferredScope:'NGẮM';
+ $('adsToggle').setAttribute('aria-label',scopeActive?'Tắt ống ngắm':'Bật ống ngắm');
+ for(const z of [1,4,8,12])$('scope'+z).setAttribute('aria-pressed',z===(scopeActive?preferredScope:1)?'true':'false');
+}
+for(const z of [1,4,8,12])$('scope'+z).onclick=()=>{
+ if(z===1)scopeActive=false;else{preferredScope=z;scopeActive=true}
+ $('matchMenu').open=false;paintScope();
+};
+$('adsToggle').onclick=()=>{scopeActive=!scopeActive;$('matchMenu').open=false;paintScope()};
+function fireShot(){
+ const p=players[me];if(!active(p)||Date.now()-last<weaponOf(p).ms||!p.ammo)return;
+ if(!host&&!link?.open){$('msg').textContent='Đã mất kết nối phòng';return}
+ last=Date.now();lock=$('opponent').value||null;
+ if(!lock){$('msg').textContent='Chọn đối thủ trước';return}
+ $('beam').style.opacity=1;$('arenaCrosshair').classList.add('firing');$('fire').classList.add('pressed');
+ clearTimeout(shotTimer);
+ shotTimer=setTimeout(()=>{$('beam').style.opacity=0;$('arenaCrosshair').classList.remove('firing');$('fire').classList.remove('pressed')},95);
+ effectTone('fire',p.weapon);$('msg').textContent='Đã bắn';
+ const at=lastArenaAt||hostNow();if(host)shot(me,lock,aimX,aimY,at,round);else send(link,{type:'shot',target:lock,x:aimX,y:aimY,at,round});
+ render();
+}
+const fireButton=$('fire');let heldFire=null,holdingId=null;
+function stopFire(){holdingId=null;clearTimeout(heldFire);heldFire=null}
+function repeatFire(id){
+ if(holdingId!==id||!active(players[me])||!players[me]?.ammo){stopFire();return}
+ fireShot();heldFire=setTimeout(()=>repeatFire(id),weaponOf(players[me]).ms+25);
+}
+fireButton.onclick=e=>{if(!e||e.detail===0||!window.PointerEvent)fireShot()};
+fireButton.onpointerdown=e=>{
+ if(fireButton.disabled||e.button>0||holdingId!==null)return;
+ fireButton.setPointerCapture?.(e.pointerId);
+ if(['spark','comet','echo'].includes(players[me]?.weapon)){holdingId=e.pointerId;repeatFire(e.pointerId)}
+ else fireShot();
+};
+for(const event of ['pointerup','pointercancel','lostpointercapture'])fireButton.addEventListener(event,stopFire);
+fireButton.oncontextmenu=e=>e.preventDefault();
+window.addEventListener('blur',stopFire);window.addEventListener('pagehide',stopFire);
+$('reload').onclick=()=>{effectTone('reload');if(host)reload(me);else send(link,{type:'reload'})};$('grenade').onclick=()=>{if($('grenade').disabled)return;effectTone('grenade');if(host)grenade(me);else send(link,{type:'grenade'});$('msg').textContent='Đã dùng lựu đạn ảo';};$('cameraRetry').onclick=toggleCamera;function guardFullCamera(){
+ if(cameraBlocked)return;cameraBlocked=true;const v=$('cam');
+ try{if(v.webkitSetPresentationMode&&v.webkitPresentationMode==='fullscreen')v.webkitSetPresentationMode('inline')}catch(e){}
+ try{if(v.webkitExitFullscreen)v.webkitExitFullscreen()}catch(e){}
+ cameraOff('Safari mở camera toàn màn hình. Đã tắt camera để giữ nút bắn.');
+ $('cameraRetry').textContent='Camera đã tắt';$('matchMenu').open=false;
+}
+$('cam').addEventListener('webkitbeginfullscreen',guardFullCamera);
+$('cam').addEventListener('webkitpresentationmodechanged',()=>{if($('cam').webkitPresentationMode==='fullscreen')guardFullCamera()});
+$('exitResult').onclick=$('leave').onclick=()=>{cameraOff();peer?.destroy();location.reload()};window.addEventListener('pagehide',()=>cameraOff());setInterval(()=>{if(host&&running&&Date.now()>=ends)finishRound('time');render()},500);
+
+let drillFrame=0,drillStart=0,drillShots=0,drillHits=0,drillX=.5,drillY=.55,drillTx=.5,drillTy=.45,drillLast=0;
+function drillPaint(now){
+ if($('drill').hidden)return;
+ const t=(now-drillStart)/1000,rem=Math.max(0,Math.ceil(30-t));
+ $('drillScore').textContent=rem+'s · '+drillHits+'/'+drillShots+' trúng'+(drillShots?' · '+Math.round(drillHits/drillShots*100)+'%':'');
+ if(rem===0){$('drillFire').disabled=true;$('drillAgain').hidden=false;$('drillHint').textContent='Hết giờ';return}
+ drillTx=.5+.31*Math.sin(t*1.25);drillTy=.44+.22*Math.sin(t*1.7+.3);
+ const target=$('drillTarget');target.style.left=100*drillTx+'%';target.style.top=100*drillTy+'%';
+ drillFrame=requestAnimationFrame(drillPaint);
+}
+function drillOpen(){
+ cancelAnimationFrame(drillFrame);$('lobby').hidden=true;$('drill').hidden=false;
+ $('drillAgain').hidden=true;$('drillFire').disabled=false;
+ $('drillHint').textContent='Kéo tâm tới bia rồi bấm BẮN.';
+ drillShots=drillHits=drillLast=0;drillX=.5;drillY=.55;
+ $('drillAim').style.left='50%';$('drillAim').style.top='55%';drillStart=performance.now();drillPaint(drillStart);
+}
+function moveDrill(e){
+ const r=$('drillStage').getBoundingClientRect();
+ if(!r.width||!r.height)return;
+ drillX=Math.max(0,Math.min(1,(e.clientX-r.left)/r.width));drillY=Math.max(0,Math.min(1,(e.clientY-r.top)/r.height));
+ $('drillAim').style.left=100*drillX+'%';$('drillAim').style.top=100*drillY+'%';
+}
+$('drillStage').onpointerdown=e=>{$('drillStage').setPointerCapture?.(e.pointerId);moveDrill(e)};
+$('drillStage').onpointermove=e=>{if(e.buttons||$('drillStage').hasPointerCapture?.(e.pointerId))moveDrill(e)};
+$('drillFire').onclick=()=>{
+ if($('drillFire').disabled)return;
+ const now=performance.now();if(drillLast&&now-drillLast<200)return;drillLast=now;
+ drillShots++;effectTone('fire','pulse');
+ const r=$('drillStage').getBoundingClientRect();
+ if(Math.hypot((drillX-drillTx)*r.width,(drillY-drillTy)*r.height)<=$('drillTarget').offsetWidth/2){
+  drillHits++;effectTone('hit');$('drillTarget').classList.add('pop');
+  setTimeout(()=>$('drillTarget').classList.remove('pop'),110);$('drillHint').textContent='Trúng!';
+ }else $('drillHint').textContent='Trượt';
+};
+$('practice').onclick=drillOpen;$('drillAgain').onclick=drillOpen;
+$('drillExit').onclick=()=>{cancelAnimationFrame(drillFrame);$('drill').hidden=true;$('lobby').hidden=false};
+</script></html>
